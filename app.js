@@ -4,6 +4,32 @@ const html = (value) => String(value).replace(/[&<>"']/g, (char) => ({
   "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
 })[char]);
 
+const themeKey = "ai-field-guide-theme";
+const systemTheme = matchMedia("(prefers-color-scheme: dark)");
+const themeButton = $("#theme-toggle");
+let explicitTheme = false;
+try { explicitTheme = ["light","dark"].includes(localStorage.getItem(themeKey)); } catch {}
+
+function updateTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  const isDark = theme === "dark";
+  $("#theme-symbol").textContent = isDark ? "☀" : "☾";
+  $("#theme-label").textContent = isDark ? "Light" : "Dark";
+  themeButton.setAttribute("aria-label",isDark ? "Switch to light mode" : "Switch to dark mode");
+  $('meta[name="theme-color"]').content = isDark ? "#1b1e1a" : "#f8f7f3";
+}
+
+updateTheme(document.documentElement.dataset.theme);
+themeButton.addEventListener("click",() => {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  explicitTheme = true;
+  updateTheme(next);
+  try { localStorage.setItem(themeKey,next); } catch {}
+});
+systemTheme.addEventListener("change",event => {
+  if (!explicitTheme) updateTheme(event.matches ? "dark" : "light");
+});
+
 const weeks = phases.flatMap((phase, phaseIndex) => phase.weeks.map(week => ({...week, phaseIndex})))
   .map((week, index) => ({...week, number:index + 1}));
 const byId = new Map(resources.map(resource => [resource.id, resource]));
@@ -86,7 +112,6 @@ function updateProgress() {
   $("#header-count").textContent = count + "/" + weeks.length;
   $("#progress-count").textContent = count + " / " + weeks.length + " complete";
   $("#percent").textContent = percent + "%";
-  $(".ring").style.setProperty("--fill",percent + "%");
   $("#next-label").textContent = next ? "UP NEXT" : "ROADMAP COMPLETE";
   $("#next-title").textContent = next?.title || "Review your portfolio";
   $("#next-week").textContent = next ? "Week " + next.number + " · " + phases[next.phaseIndex].name : "Visit Career for your next steps.";
@@ -107,14 +132,14 @@ function resourceLink(id) {
 function renderPhases(openWeek) {
   $("#phase-grid").innerHTML = phases.map((phase,index) => {
     const total = weeks.filter(week => week.phaseIndex === index && state.complete.includes(week.number)).length;
-    return '<button class="phase-button" type="button" style="--phase:' + phase.color + '" data-phase="' + index +
+    return '<button class="phase-button" type="button" data-phase="' + index +
       '" aria-controls="phase-detail" aria-pressed="' + (selectedPhase === index) + '"><span class="phase-month">Month ' + (index + 1) +
       '</span><strong>' + html(phase.short) + '</strong><small>' + html(phase.range) + ' · ' + total + '/' + phase.weeks.length + '</small></button>';
   }).join("");
   const phase = phases[selectedPhase];
   const visibleWeeks = weeks.filter(week => week.phaseIndex === selectedPhase);
   const defaultWeek = visibleWeeks.find(week => !state.complete.includes(week.number)) || visibleWeeks[0];
-  $("#phase-detail").innerHTML = '<div class="phase-detail" style="--phase:' + phase.color + '">' +
+  $("#phase-detail").innerHTML = '<div class="phase-detail">' +
     '<div class="phase-head"><div><h3>' + html(phase.name) + '</h3><p>' + html(phase.summary) +
     '</p></div><div class="phase-goal"><small>Phase deliverable</small><strong>' + html(phase.goal) + '</strong></div></div>' +
     visibleWeeks.map(week => {
@@ -195,13 +220,13 @@ function renderResources() {
   $("#saved-count").textContent = state.saved.length;
   $("#resource-grid").innerHTML = filtered.length ? filtered.map(resource => {
     const saved = state.saved.includes(resource.id);
-    return '<article class="course-card"><span class="chip">' + html(resource.type) + '</span><h2>' + html(resource.title) +
-      '</h2><p class="source-provider">' + html(resource.source) + '</p><p>' + html(resource.note) + '</p><div class="card-actions">' +
-      '<a class="button secondary small" href="' + html(resource.url) + '" target="_blank" rel="noopener noreferrer" aria-label="Open ' +
-      html(resource.title) + '">Open resource</a><button class="button secondary small" type="button" data-save="' + resource.id +
+    return '<article class="course-card"><span class="chip">' + html(resource.type) + '</span><div class="resource-title">' +
+      '<h2><a href="' + html(resource.url) + '" target="_blank" rel="noopener noreferrer">' + html(resource.title) +
+      '</a></h2><p class="source-provider">' + html(resource.source) + '</p></div><p class="resource-note">' +
+      html(resource.note) + '</p><div class="card-actions"><button class="button secondary small" type="button" data-save="' + resource.id +
       '" aria-label="' + (saved ? "Unsave " : "Save ") + html(resource.title) + '" aria-pressed="' + saved + '">' +
       (saved ? "Saved" : "Save") + '</button></div></article>';
-  }).join("") : '<p class="muted">No resources match these filters.</p>';
+  }).join("") : '<p class="muted empty-results">No resources match these filters.</p>';
 }
 
 function renderProjects() {

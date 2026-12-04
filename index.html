@@ -3,10 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="light dark">
   <meta name="description" content="A 26-week, project-based roadmap from your first Python script to an AI engineering portfolio.">
-  <meta name="theme-color" content="#111018">
+  <meta name="theme-color" content="#f8f7f3">
   <title>AI Engineering Field Guide</title>
+  <script>
+    (() => {
+      let theme;
+      try { theme = localStorage.getItem("ai-field-guide-theme"); } catch {}
+      document.documentElement.dataset.theme = theme === "light" || theme === "dark"
+        ? theme : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    })();
+  </script>
   <link rel="stylesheet" href="./style.css">
   <script defer src="./curriculum.js"></script>
   <script defer src="./app.js"></script>
@@ -15,14 +23,17 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="top">
     <div class="top-inner wrap">
-      <a class="brand" href="#roadmap"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>AI Engineering <small>Field Guide</small></span></a>
+      <a class="brand" href="#roadmap"><span class="brand-mark" aria-hidden="true">ai</span><span class="brand-name">AI Engineering <small>Field Guide</small></span></a>
       <nav aria-label="Primary navigation">
         <a href="#roadmap" data-nav="roadmap">Roadmap</a>
         <a href="#resources" data-nav="resources">Resources</a>
         <a href="#projects" data-nav="projects">Projects</a>
         <a href="#career" data-nav="career">Career</a>
       </nav>
-      <button type="button" class="header-progress" id="header-progress" aria-label="Go to your study progress"><span class="indicator"></span><span id="header-count">0/26</span><span class="header-weeks"> weeks</span></button>
+      <div class="top-actions">
+        <button type="button" class="header-progress" id="header-progress" aria-label="Go to your study progress"><span id="header-count">0/26</span><span class="header-weeks">weeks</span></button>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode"><span class="theme-symbol" id="theme-symbol" aria-hidden="true">☾</span><span id="theme-label">Dark</span></button>
+      </div>
     </div>
   </header>
 
@@ -30,7 +41,7 @@
     <section class="view" data-view="roadmap">
       <div class="hero wrap">
         <div class="hero-text">
-          <p class="eyebrow"><span></span> SIX-MONTH STUDY PLAN</p>
+          <p class="eyebrow">Six-month study plan</p>
           <h1>AI Engineering<br><em>from zero.</em></h1>
           <p class="hero-copy">Learn Python, build AI APIs, and ship a portfolio with tested RAG and agent workflows. One practical milestone every week.</p>
           <div class="hero-actions">
@@ -51,14 +62,14 @@
       </div>
 
       <section class="curriculum wrap" aria-labelledby="curriculum-title">
-        <div class="section-top"><div><p class="eyebrow"><span></span> THE CURRICULUM</p><h2 id="curriculum-title">Your 26-week roadmap</h2></div><button type="button" class="button secondary small" id="rhythm" aria-haspopup="dialog">How to study</button></div>
+        <div class="section-top"><h2 id="curriculum-title">Your 26-week roadmap</h2><button type="button" class="button secondary small" id="rhythm" aria-haspopup="dialog">How to study</button></div>
         <div class="phase-grid" id="phase-grid" aria-label="Choose a phase"></div>
         <div id="phase-detail"></div>
       </section>
     </section>
 
     <section class="view wrap interior-view" data-view="resources" hidden>
-      <div class="view-intro"><p class="eyebrow"><span></span> REFERENCE LIBRARY</p><h1>Resources</h1><p>Find free courses, full books, official docs, videos, and code. The roadmap links directly to the essentials each week.</p></div>
+      <div class="view-intro"><h1>Resources</h1><p>Find free courses, books, docs and code. Filter by study phase or save the resources you want to revisit.</p></div>
       <div class="filter-bar">
         <label for="resource-search" class="sr-only">Search resources</label>
         <input id="resource-search" type="search" placeholder="Search Python, RAG, books…" autocomplete="off">
@@ -73,12 +84,12 @@
     </section>
 
     <section class="view wrap interior-view" data-view="projects" hidden>
-      <div class="view-intro"><p class="eyebrow"><span></span> PORTFOLIO BUILDS</p><h1>Projects</h1><p>Work from a small Python CLI to a capstone with citations, evaluations, deployment instructions, and a demo.</p></div>
+      <div class="view-intro"><h1>Projects</h1><p>Work from a small Python CLI to a capstone with citations, evaluations, deployment instructions, and a demo.</p></div>
       <div class="project-grid" id="project-grid"></div>
     </section>
 
     <section class="view wrap interior-view" data-view="career" hidden>
-      <div class="view-intro"><p class="eyebrow"><span></span> CAREER PREPARATION</p><h1>Show what you can build.</h1><p>Use the final five weeks to publish your work, practice technical interviews, and start applying to roles that fit your experience.</p></div>
+      <div class="view-intro"><h1>Career</h1><p>Use the final five weeks to publish your work, practice technical interviews, and start applying to roles that fit your experience.</p></div>
       <div class="career-layout">
         <section class="career-panel"><h2>Application checklist</h2><p class="muted" id="career-count"></p><div id="career-checklist"></div></section>
         <section class="career-panel"><h2>Interview practice</h2><p class="muted">Answer aloud first, then check the points to cover.</p><div id="questions"></div></section>
