@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="A 26-week, project-based roadmap from your first Python script to an AI engineering portfolio.">
+  <meta name="theme-color" content="#111018">
+  <title>AI Engineering Field Guide</title>
+  <link rel="stylesheet" href="./style.css">
+  <script defer src="./curriculum.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="top-inner wrap">
+      <a class="brand" href="#roadmap"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>AI Engineering <small>Field Guide</small></span></a>
+      <nav aria-label="Primary navigation">
+        <a href="#roadmap" data-nav="roadmap">Roadmap</a>
+        <a href="#resources" data-nav="resources">Resources</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#career" data-nav="career">Career</a>
+      </nav>
+      <button type="button" class="header-progress" id="header-progress" aria-label="Go to your study progress"><span class="indicator"></span><span id="header-count">0/26</span><span class="header-weeks"> weeks</span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="view" data-view="roadmap">
+      <div class="hero wrap">
+        <div class="hero-text">
+          <p class="eyebrow"><span></span> SIX-MONTH STUDY PLAN</p>
+          <h1>AI Engineering<br><em>from zero.</em></h1>
+          <p class="hero-copy">Learn Python, build AI APIs, and ship a portfolio with tested RAG and agent workflows. One practical milestone every week.</p>
+          <div class="hero-actions">
+            <button type="button" class="button primary" id="continue">Start Week 1</button>
+            <a class="button secondary" href="#resources">Browse resources</a>
+          </div>
+          <ul class="hero-meta" aria-label="Roadmap at a glance"><li><b>26</b> weeks</li><li><b>6</b> projects</li><li><b>8–10</b> hours/week</li></ul>
+        </div>
+        <aside class="progress-card" id="progress" aria-labelledby="progress-title">
+          <div class="card-top"><h2 id="progress-title">Your progress</h2><span id="progress-count">0 / 26 complete</span></div>
+          <div class="progress-center">
+            <div class="dial" aria-hidden="true"><div class="ring"><span id="percent">0%</span></div></div>
+            <div><p class="eyebrow progress-label" id="next-label">UP NEXT</p><strong id="next-title">Write your first Python program</strong><p id="next-week">Week 1 · Python foundations</p></div>
+          </div>
+          <div class="mini-track" id="mini-track" aria-label="Weekly progress"></div>
+          <p class="storage-note" id="storage-note">Progress is saved in this browser.</p>
+        </aside>
+      </div>
+
+      <section class="curriculum wrap" aria-labelledby="curriculum-title">
+        <div class="section-top"><div><p class="eyebrow"><span></span> THE CURRICULUM</p><h2 id="curriculum-title">Your 26-week roadmap</h2></div><button type="button" class="button secondary small" id="rhythm" aria-haspopup="dialog">How to study</button></div>
+        <div class="phase-grid" id="phase-grid" aria-label="Choose a phase"></div>
+        <div id="phase-detail"></div>
+      </section>
+    </section>
+
+    <section class="view wrap interior-view" data-view="resources" hidden>
+      <div class="view-intro"><p class="eyebrow"><span></span> REFERENCE LIBRARY</p><h1>Resources</h1><p>Find free courses, full books, official docs, videos, and code. The roadmap links directly to the essentials each week.</p></div>
+      <div class="filter-bar">
+        <label for="resource-search" class="sr-only">Search resources</label>
+        <input id="resource-search" type="search" placeholder="Search Python, RAG, books…" autocomplete="off">
+        <label for="resource-phase" class="sr-only">Filter by phase</label>
+        <select id="resource-phase"><option value="">All phases</option></select>
+        <button type="button" class="button secondary small" id="saved-toggle" aria-pressed="false">Saved only <span id="saved-count">0</span></button>
+      </div>
+      <div class="resource-types" id="resource-types" aria-label="Filter by resource type"></div>
+      <p class="results-count" id="results-count" aria-live="polite"></p>
+      <div class="resource-grid" id="resource-grid"></div>
+      <p class="section-note">Learning materials are free to read, watch, or download as described. Hosted model calls and optional certificates can cost money. The roadmap includes local and fixture-based options.</p>
+    </section>
+
+    <section class="view wrap interior-view" data-view="projects" hidden>
+      <div class="view-intro"><p class="eyebrow"><span></span> PORTFOLIO BUILDS</p><h1>Projects</h1><p>Work from a small Python CLI to a capstone with citations, evaluations, deployment instructions, and a demo.</p></div>
+      <div class="project-grid" id="project-grid"></div>
+    </section>
+
+    <section class="view wrap interior-view" data-view="career" hidden>
+      <div class="view-intro"><p class="eyebrow"><span></span> CAREER PREPARATION</p><h1>Show what you can build.</h1><p>Use the final five weeks to publish your work, practice technical interviews, and start applying to roles that fit your experience.</p></div>
+      <div class="career-layout">
+        <section class="career-panel"><h2>Application checklist</h2><p class="muted" id="career-count"></p><div id="career-checklist"></div></section>
+        <section class="career-panel"><h2>Interview practice</h2><p class="muted">Answer aloud first, then check the points to cover.</p><div id="questions"></div></section>
+      </div>
+      <section class="career-panel applications"><div class="section-top"><div><h2>Application tracker</h2><p class="muted">Keep track of the roles you’re exploring and the next action for each one.</p></div></div>
+        <form id="application-form">
+          <label>Role<input name="role" maxlength="100" required placeholder="Junior Python Engineer"></label>
+          <label>Organization<input name="organization" maxlength="100" required placeholder="Company or team"></label>
+          <label>Portfolio proof<input name="proof" type="url" maxlength="250" placeholder="https://…"></label>
+          <label>Next action<input name="next" maxlength="160" placeholder="Tailor CV, follow up…"></label>
+          <button type="submit" class="button primary small">Add role</button>
+        </form>
+        <div id="application-list"></div>
+        <div class="backup"><button class="button secondary small" id="export" type="button">Export progress</button><label class="button secondary small import">Import progress<input type="file" id="import" accept=".json,application/json"></label><p class="muted" id="backup-status" aria-live="polite"></p></div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="footer wrap"><a class="brand foot-brand" href="#roadmap">AI Engineering Field Guide</a><span>26 weeks of study and practice</span><a href="#career">Progress backup</a></footer>
+
+  <dialog id="study-dialog" aria-labelledby="study-title">
+    <div class="dialog-head"><h2 id="study-title">How to use the roadmap</h2><form method="dialog"><button class="button secondary small" aria-label="Close study guide">Close</button></form></div>
+    <p>Plan for 8–10 hours a week. Spend about 2 hours learning, 2 practicing, 3–4 building and 1–2 testing and documenting.</p>
+    <ol class="study-list">
+      <li>Open one week and begin with the core links. Use extra references when you get stuck or want more depth.</li>
+      <li>Build the deliverable and run through the completion check. Mark the week complete when you can explain and reproduce your work.</li>
+      <li>At the end of each phase, save a runnable example and write a short note about one failure you fixed.</li>
+    </ol>
+    <p class="muted">If you have five hours, prioritize the core links and spread a week over two. Use fixture mode or a small local model for the free practice path.</p>
+  </dialog>
+</body>
+</html>
